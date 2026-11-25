@@ -36,26 +36,41 @@ function AuthPage() {
     supabase.auth.getUser().then(({ data }) => {
       if (data.user) navigate({ to: "/dashboard", replace: true });
     });
-    needsSetup().then((r) => setSetup(r.needsSetup)).catch(() => {});
+    needsSetup()
+      .then((r) => setSetup(r.needsSetup))
+      .catch(() => {});
   }, [navigate]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const { error } = await supabase.auth.signInWithPassword({ email: usernameToEmail(username), password });
+    const { error } = await supabase.auth.signInWithPassword({
+      email: usernameToEmail(username),
+      password,
+    });
     setBusy(false);
     if (error) {
-      toast.error(/banned/i.test(error.message) ? "تم إيقاف هذا الحساب، راجع إدارة المنصة" : "اسم المستخدم أو كلمة المرور غير صحيحة");
+      toast.error(
+        /banned/i.test(error.message)
+          ? "تم إيقاف هذا الحساب، راجع إدارة المنصة"
+          : "اسم المستخدم أو كلمة المرور غير صحيحة",
+      );
       return;
     }
+    await supabase.rpc("log_auth_activity", { _action: "login" });
     navigate({ to: "/dashboard", replace: true });
   }
 
   return (
     <div className="grid min-h-screen place-items-center bg-hero px-4 pattern-babylon">
       <div className="w-full max-w-md">
-        <div className="mb-8 flex justify-center"><Brand /></div>
-        <form onSubmit={submit} className="rounded-3xl border border-border bg-card/90 p-8 shadow-card backdrop-blur">
+        <div className="mb-8 flex justify-center">
+          <Brand />
+        </div>
+        <form
+          onSubmit={submit}
+          className="rounded-3xl border border-border bg-card/90 p-8 shadow-card backdrop-blur"
+        >
           <h1 className="text-2xl">أهلاً بك مجدداً</h1>
           <p className="mt-1 text-sm text-muted-foreground">أدخل بيانات حسابك للدخول إلى مكتبك</p>
           <div className="mt-6 space-y-4">
@@ -63,14 +78,31 @@ function AuthPage() {
               <Label htmlFor="u">اسم المستخدم</Label>
               <div className="relative">
                 <User className="absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input id="u" dir="ltr" className="h-11 pr-10 text-left" value={username} onChange={(e) => setUsername(e.target.value)} required autoComplete="username" />
+                <Input
+                  id="u"
+                  dir="ltr"
+                  className="h-11 pr-10 text-left"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  required
+                  autoComplete="username"
+                />
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="p">كلمة المرور</Label>
               <div className="relative">
                 <Lock className="absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input id="p" type="password" dir="ltr" className="h-11 pr-10 text-left" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
+                <Input
+                  id="p"
+                  type="password"
+                  dir="ltr"
+                  className="h-11 pr-10 text-left"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  autoComplete="current-password"
+                />
               </div>
             </div>
           </div>
@@ -79,7 +111,10 @@ function AuthPage() {
           </Button>
           {setup && (
             <p className="mt-5 text-center text-xs text-muted-foreground">
-              أول مرة؟ <Link to="/setup" className="text-primary hover:underline">إنشاء حساب المدير</Link>
+              أول مرة؟{" "}
+              <Link to="/setup" className="text-primary hover:underline">
+                إنشاء حساب المدير
+              </Link>
             </p>
           )}
         </form>

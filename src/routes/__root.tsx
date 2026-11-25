@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { I18nProvider } from "@/lib/i18n";
 
 function NotFoundComponent() {
   return (
@@ -81,9 +82,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "حمورابي — نظام إدارة مكاتب المحاماة" },
-      { name: "description", content: "حمورابي: منصة المحامي العراقي لإدارة الموكلين والقضايا والعقود والأدوات القانونية المساندة." },
+      {
+        name: "description",
+        content:
+          "حمورابي: منصة المحامي العراقي لإدارة الموكلين والقضايا والعقود والأدوات القانونية المساندة.",
+      },
       { property: "og:title", content: "حمورابي — نظام إدارة مكاتب المحاماة" },
-      { property: "og:description", content: "إدارة الموكلين والقضايا والعقود والأدوات القانونية للمحامين في العراق." },
+      {
+        property: "og:description",
+        content: "إدارة الموكلين والقضايا والعقود والأدوات القانونية للمحامين في العراق.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -135,9 +143,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-      <Toaster position="top-center" richColors />
+      <I18nProvider>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+        <Toaster position="top-center" richColors />
+      </I18nProvider>
     </QueryClientProvider>
   );
 }

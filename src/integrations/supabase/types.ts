@@ -222,6 +222,18 @@ export type Database = {
           },
         ]
       }
+      activity_logs: {
+        Row: { action: string; actor_id: string; actor_name: string | null; created_at: string; entity_id: string | null; entity_type: string; id: string; metadata: Json; target_user_id: string | null }
+        Insert: { action: string; actor_id: string; actor_name?: string | null; created_at?: string; entity_id?: string | null; entity_type: string; id?: string; metadata?: Json; target_user_id?: string | null }
+        Update: { action?: string; actor_id?: string; actor_name?: string | null; created_at?: string; entity_id?: string | null; entity_type?: string; id?: string; metadata?: Json; target_user_id?: string | null }
+        Relationships: []
+      }
+      document_versions: {
+        Row: { case_id: string | null; change_type: string; client_id: string | null; created_at: string; created_by: string | null; document_id: string; id: string; lawyer_id: string; mime: string | null; name: string; path: string; section: string; size: number | null; version_number: number }
+        Insert: { case_id?: string | null; change_type?: string; client_id?: string | null; created_at?: string; created_by?: string | null; document_id: string; id?: string; lawyer_id: string; mime?: string | null; name: string; path: string; section: string; size?: number | null; version_number: number }
+        Update: { case_id?: string | null; change_type?: string; client_id?: string | null; created_at?: string; created_by?: string | null; document_id?: string; id?: string; lawyer_id?: string; mime?: string | null; name?: string; path?: string; section?: string; size?: number | null; version_number?: number }
+        Relationships: []
+      }
       hearings: {
         Row: {
           case_id: string
@@ -291,6 +303,7 @@ export type Database = {
           content: string
           created_at: string
           done: boolean
+          due_at: string | null
           id: string
           is_task: boolean
           lawyer_id: string
@@ -301,6 +314,7 @@ export type Database = {
           content: string
           created_at?: string
           done?: boolean
+          due_at?: string | null
           id?: string
           is_task?: boolean
           lawyer_id?: string
@@ -311,6 +325,7 @@ export type Database = {
           content?: string
           created_at?: string
           done?: boolean
+          due_at?: string | null
           id?: string
           is_task?: boolean
           lawyer_id?: string
@@ -385,6 +400,14 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      log_auth_activity: {
+        Args: { _action: string }
+        Returns: undefined
+      }
+      restore_document_version: {
+        Args: { _version_id: string }
+        Returns: string
       }
     }
     Enums: {
