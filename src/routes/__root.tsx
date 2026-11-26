@@ -93,14 +93,40 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "إدارة الموكلين والقضايا والعقود والأدوات القانونية للمحامين في العراق.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "حمورابي" },
+      {
+        property: "og:url",
+        content: "https://hammurabi-case-compass-7bfb4346.vercel.app/",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://hammurabi-case-compass-7bfb4346.vercel.app/hammurabi-share.png",
+      },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "شعار حمورابي — نظام إدارة مكاتب المحاماة" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "حمورابي — نظام إدارة مكاتب المحاماة" },
+      {
+        name: "twitter:description",
+        content: "إدارة الموكلين والقضايا والعقود والأدوات القانونية للمحامين في العراق.",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://hammurabi-case-compass-7bfb4346.vercel.app/hammurabi-share.png",
+      },
+      { name: "twitter:image:alt", content: "شعار حمورابي — نظام إدارة مكاتب المحاماة" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/hammurabi-icon.svg", type: "image/svg+xml" },
+      { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
